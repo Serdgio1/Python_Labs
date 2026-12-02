@@ -1,5 +1,6 @@
-import re
 import csv
+import re
+
 
 def task1(filename):
     try:
@@ -10,10 +11,11 @@ def task1(filename):
         return
 
     words_starting_with_s = re.findall(r'\b[сС][а-яёА-ЯЁ]*\b', text)
-    words_after_and_the = re.findall( r'\bи\s+([а-яё]+)\b', text, flags=re.IGNORECASE)
+    words_after_and_the = re.findall(r'\bи\s+([а-яё]+)\b', text, flags=re.IGNORECASE)
 
     print(len(words_starting_with_s))
     print(len(words_after_and_the))
+
 
 def task2(filename):
     try:
@@ -51,7 +53,7 @@ def task3(filename):
     print(len(dates))
     print(len(websites))
 
-    rows = zip(ids,surnames,emails,dates,websites)
+    rows = zip(ids, surnames, emails, dates, websites)
 
     with open('task3.csv', 'w', newline='', encoding='utf-8-sig') as f:
         writer = csv.writer(f)
@@ -69,7 +71,7 @@ def task4(filename):
         print('File not found')
         return
 
-    dates = re.findall( r'(?<![A-Za-z0-9])\d{1,4}[-/.]\d{1,4}[-/.]\d{1,4}(?![A-Za-z0-9])', text)
+    dates = re.findall(r'(?<![A-Za-z0-9])\d{1,4}[-/.]\d{1,4}[-/.]\d{1,4}(?![A-Za-z0-9])', text)
     filenames = re.findall(r'(?<![A-Za-z0-9_-])[A-Za-z0-9_-]+\.[A-Za-z]{2,}(?![A-Za-z0-9])', text)
     phones = re.findall(r'(?<![A-Za-z0-9])\+?\d(?:[\s()-]*\d){6,14}(?![A-Za-z0-9])', text)
 
@@ -81,12 +83,12 @@ def task4(filename):
         print(i)
 
 
-
 def main():
     task1('task1-ru.txt')
     task2('task2.html')
     task3('task3.txt')
     task4('task_add.txt')
+
 
 if __name__ == '__main__':
     main()

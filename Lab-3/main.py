@@ -1,11 +1,13 @@
-import  tkinter as tk
-from tkinter import messagebox
 import random
 import subprocess
+import tkinter as tk
+from tkinter import messagebox
+
 
 def letter_to_digit(letter):
     position = ord(letter.upper()) - ord('A') + 1
     return position % 10
+
 
 def generate_key(word):
     word = word.upper()
@@ -23,6 +25,7 @@ def generate_key(word):
 
     return f'{first_block}-{second_block}-{third_block}'
 
+
 def generate_on():
     word = word_entry.get()
     try:
@@ -34,9 +37,11 @@ def generate_on():
     except ValueError:
         messagebox.showerror('Error', 'Please enter a valid 6-letter word.')
 
+
 def on_close():
     music.terminate()
     root.destroy()
+
 
 root = tk.Tk()
 root.title('Witcher key generator')
