@@ -15,13 +15,14 @@ def knapsack(items, capacity):
             new_value = previous_value + item.value
 
             if new_value > dp[w][0]:
-                dp[w] = (new_value, previous_item + (i, ))
+                dp[w] = (new_value, previous_item + (i,))
 
     best_value, selected_items = max(dp, key=lambda item: item[0])
 
     selected = [items[i] for i in selected_items]
 
     return selected, best_value
+
 
 def find_all_solutions(items, capacity, initial_points):
     solutions = []
@@ -53,7 +54,6 @@ def calculate_score(items, selected, initial_points):
     left_value = total_value - taken_value
 
     return initial_points + taken_value - left_value
-
 
 
 def print_inventory(selected, rows, cols):

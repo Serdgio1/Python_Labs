@@ -1,17 +1,21 @@
-from csv import reader
-import xml.dom.minidom as minidom
 import random
+import xml.dom.minidom as minidom
+from csv import reader
+
 
 def count_title():
     count = 0
     with open('books-en.csv', 'r', encoding='windows-1251') as csvfile:
         table = reader(csvfile, delimiter=';')
+        next(table)
+
         for row in table:
             title_length = row[2].lower()
             if len(title_length) > 30:
                 count += 1
 
     print(count)
+
 
 def book_search():
     while True:
@@ -37,11 +41,11 @@ def book_search():
                     print(row[1])
                     flag += 1
 
-
             if flag == 0:
                 print('Ничего не найдено.')
             else:
                 print(f'Найдено {flag} результатов.')
+
 
 def link_generator():
     books = []
@@ -73,6 +77,7 @@ def link_generator():
             for number, citation in enumerate(selected_books, 1):
                 file.write(f"{number}. {citation}\n")
 
+
 def parse_xml():
     dom = minidom.parse("currency.xml")
     dom.normalize()
@@ -91,6 +96,7 @@ def parse_xml():
             code_dict.append(char_code)
 
     print(code_dict)
+
 
 def publishers():
     publisher_set = set()
@@ -111,10 +117,11 @@ def publishers():
 
 def main():
     count_title()
-    #book_search()
-    #link_generator()
+    # book_search()
+    # link_generator()
     parse_xml()
     publishers()
+
 
 if __name__ == '__main__':
     main()
